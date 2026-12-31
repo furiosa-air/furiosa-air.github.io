@@ -20,11 +20,11 @@
   document.querySelectorAll("#heroStats .stat").forEach(function (el) {
     var id = el.dataset.target, h = R.hero[id], note = el.querySelector(".note");
     if (id === MAIN.target) { // one source for the headline target
-      h.ours = MAIN.T0[OURS][4]; h.sota = MAIN.T0[h.name][4]; h.methods = Object.keys(MAIN.T0).length;
+      h.ours = MAIN.T0[OURS][4]; h.next = MAIN.T0[h.name][4];
     }
     el.querySelector(".num").textContent = h.ours.toFixed(2) + "×";
-    note.appendChild(document.createElement("b")).textContent = "Fastest of " + h.methods + " methods";
-    note.appendChild(document.createElement("span")).textContent = Math.round((h.ours / h.sota - 1) * 100) + "% faster than SOTA (" + h.name + ")";
+    note.appendChild(document.createElement("b")).textContent = "Highest mean speedup";
+    note.appendChild(document.createElement("span")).textContent = Math.round((h.ours / h.next - 1) * 100) + "% higher than " + h.name + ", the next best";
   });
 
   /* ---------------- Hero dots ---------------- */
@@ -75,7 +75,7 @@
 
   if (P.placeholder) {
     $("demoNote").appendChild(el("strong", null, "Simulation. "));
-    $("demoNote").appendChild(document.createTextNode("Sample text at average speeds on " + MAIN.target + "."));
+    $("demoNote").appendChild(document.createTextNode("Sample text, timed from the mean speedups on " + MAIN.target + "."));
   } else $("demoNote").hidden = true;
 
   // Split text into token-like pieces (leading whitespace attaches to the next piece).
@@ -456,7 +456,7 @@
   }
   chart({ data: MAIN, controls: "mainControls", bars: "mainBars", table: "mainTable", onDraw: function (v, col, temp) {
     $("mainHead").textContent = v;
-    $("mainLede").textContent = (col === 4 ? "Mean of 11 benchmarks" : COLS[col]) + ", " + TEMPNAMES[TEMPS.indexOf(temp)].toLowerCase() + ", GB300, batch size 1. Baselines are the publicly released drafters.";
+    $("mainLede").textContent = (col === 4 ? "Mean of 11 benchmarks" : COLS[col]) + ", " + TEMPNAMES[TEMPS.indexOf(temp)].toLowerCase() + ", GB300, batch size 1. Baselines are the publicly released drafters. DSpark runs in vLLM. Prompts that overlap with the training data are excluded.";
   } });
   chart({ sets: R.targets, models: Object.keys(R.targets), controls: "subControls", bars: "bars", table: "resTable", axis: true });
 

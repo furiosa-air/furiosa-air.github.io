@@ -2,30 +2,28 @@
 // Rows: [Math, Code, Chat, Knowledge, Mean, accept length]. null = not reported.
 window.JS_RESULTS = {
   preview: true,
-  // Headline target, measured on the full benchmark sets.
+  // Headline target. Prompts that overlap with the training data are excluded, for every method.
   // Sampling: add T1 and B1 back with the measured JumpSpec row. The page shows the switch once T1 exists.
   main: { target: "Qwen3.8-27B", arTokS: 102.4,
     T0: {
       "JumpSpec": [5.68, 4.44, 3.17, 4.06, 4.36, 7.58],
       "DSpine":   [4.66, 4.52, 2.69, 3.29, 3.83, 5.95],
       "DSpark":   [4.17, 3.97, 2.88, 3.22, 3.59, 4.78],
-      "DFlash 2": [4.05, 3.71, 2.63, 3.17, 3.41, 5.17],
-      "SoloSpec": [3.69, 2.90, 2.16, 2.77, 2.89, null]
+      "DFlash 2": [4.05, 3.71, 2.63, 3.17, 3.41, 5.17]
     },
     benches: ["GSM8K", "MATH", "AIME", "HumanEval", "MBPP", "LCB", "MT-Bench", "Arena", "Alpaca", "GPQA", "MMLU-Pro"],
     B0: {
       "JumpSpec": [5.64, 5.86, 5.54, 5.53, 4.23, 3.56, 3.16, 3.54, 2.81, 4.10, 4.02],
       "DSpine":   [4.89, 4.74, 4.34, 5.76, 4.56, 3.24, 2.56, 3.17, 2.33, 3.37, 3.20],
       "DSpark":   [4.28, 4.20, 4.02, 4.63, 3.88, 3.40, 2.88, 3.17, 2.60, 3.25, 3.19],
-      "DFlash 2": [4.14, 4.12, 3.90, 4.26, 3.91, 2.96, 2.57, 2.90, 2.43, 3.16, 3.17],
-      "SoloSpec": [3.49, 3.85, 3.72, 3.53, 2.52, 2.65, 2.16, 2.44, 1.88, 2.83, 2.72]
+      "DFlash 2": [4.14, 4.12, 3.90, 4.26, 3.91, 2.96, 2.57, 2.90, 2.43, 3.16, 3.17]
     }
   },
   // First screen: greedy mean speedup and the fastest baseline. 27B is read from main, the others are on B200.
   hero: {
     "Qwen3.8-27B":  { name: "DSpine" },
-    "Qwen3-8B":     { ours: 4.97, name: "DSpine", sota: 4.40, methods: 14 },
-    "Qwen3-4B":     { ours: 4.48, name: "DSpine", sota: 4.29, methods: 14 }
+    "Qwen3-8B":     { ours: 4.97, name: "DSpine", next: 4.40 },
+    "Qwen3-4B":     { ours: 4.48, name: "DSpine", next: 4.29 }
   },
   targets: {
     "Qwen3-8B": {

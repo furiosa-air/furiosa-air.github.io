@@ -143,7 +143,7 @@
     <div class="container">
       <div class="section-head">
         <h2><span id="mainHead">4.36×</span> on Qwen3.8-27B</h2>
-        <p class="section-lede" id="mainLede">Mean of 11 benchmarks, greedy, GB300, batch size 1. Baselines are the publicly released drafters.</p>
+        <p class="section-lede" id="mainLede">Mean of 11 benchmarks, greedy, GB300, batch size 1. Baselines are the publicly released drafters. DSpark runs in vLLM. Prompts that overlap with the training data are excluded.</p>
       </div>
       <div class="result-controls main-controls" id="mainControls"></div>
       <div class="panel">
@@ -157,7 +157,7 @@
       <div class="sub"><h3>Across models and tasks</h3><div class="result-controls" id="subControls"></div></div>
       <div class="panel">
         <div class="bars" id="bars" role="list"></div>
-        <p class="fig-cap">H200, batch size 1. All drafters trained for about one epoch on the same corpus. Eight of 13 baselines shown.</p>
+        <p class="fig-cap">H200, batch size 1. All drafters trained for about one epoch on the same corpus. Eight of 12 baselines shown.</p>
         <details class="table-view">
           <summary>Show as a table</summary>
           <div class="table-scroll"><table id="resTable"></table></div>
@@ -224,7 +224,7 @@
   --speculative-algorithm JUMPSPEC \
   --jumpspec-adapter-path &lt;adapter-repo&gt;</pre>
       </div>
-      <p class="fig-cap">The speeds on this page come from our research engine. SGLang and vLLM are slower for now.</p>
+      <p class="fig-cap">The SGLang and vLLM integrations draft in bfloat16 and are slower than the speeds on this page for now.</p>
     </div>
   </section>
 
