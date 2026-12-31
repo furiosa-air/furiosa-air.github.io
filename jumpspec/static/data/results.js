@@ -2,22 +2,22 @@
 // Rows: [Math, Code, Chat, Knowledge, Mean, accept length]. null = not reported.
 window.JS_RESULTS = {
   preview: true,
-  // Headline target, measured on the full benchmark sets with the 1-epoch drafter.
+  // Headline target, measured on the full benchmark sets.
   // Sampling: add T1 and B1 back with the measured JumpSpec row. The page shows the switch once T1 exists.
   main: { target: "Qwen3.8-27B", arTokS: 102.4,
     T0: {
-      "JumpSpec": [5.54, 4.43, 3.14, 4.03, 4.31, 7.50],
-      "DSpine":   [4.68, 4.56, 2.70, 3.30, 3.86, 5.95],
+      "JumpSpec": [5.68, 4.44, 3.17, 4.06, 4.36, 7.58],
+      "DSpine":   [4.66, 4.52, 2.69, 3.29, 3.83, 5.95],
       "DSpark":   [4.17, 3.97, 2.88, 3.22, 3.59, 4.78],
-      "DFlash 2": [4.06, 3.72, 2.64, 3.17, 3.42, 5.17],
+      "DFlash 2": [4.05, 3.71, 2.63, 3.17, 3.41, 5.17],
       "SoloSpec": [3.69, 2.90, 2.16, 2.77, 2.89, null]
     },
     benches: ["GSM8K", "MATH", "AIME", "HumanEval", "MBPP", "LCB", "MT-Bench", "Arena", "Alpaca", "GPQA", "MMLU-Pro"],
     B0: {
-      "JumpSpec": [5.51, 5.77, 5.35, 5.49, 4.21, 3.59, 3.13, 3.54, 2.76, 4.07, 3.98],
-      "DSpine":   [4.92, 4.76, 4.36, 5.80, 4.62, 3.26, 2.57, 3.19, 2.34, 3.39, 3.21],
-      "DSpark":   [4.28, 4.20, 4.02, 4.63, 3.88, 3.41, 2.88, 3.17, 2.60, 3.25, 3.19],
-      "DFlash 2": [4.15, 4.13, 3.91, 4.27, 3.92, 2.98, 2.58, 2.91, 2.43, 3.17, 3.18],
+      "JumpSpec": [5.64, 5.86, 5.54, 5.53, 4.23, 3.56, 3.16, 3.54, 2.81, 4.10, 4.02],
+      "DSpine":   [4.89, 4.74, 4.34, 5.76, 4.56, 3.24, 2.56, 3.17, 2.33, 3.37, 3.20],
+      "DSpark":   [4.28, 4.20, 4.02, 4.63, 3.88, 3.40, 2.88, 3.17, 2.60, 3.25, 3.19],
+      "DFlash 2": [4.14, 4.12, 3.90, 4.26, 3.91, 2.96, 2.57, 2.90, 2.43, 3.16, 3.17],
       "SoloSpec": [3.49, 3.85, 3.72, 3.53, 2.52, 2.65, 2.16, 2.44, 1.88, 2.83, 2.72]
     }
   },
