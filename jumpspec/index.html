@@ -80,12 +80,12 @@
 
       <div class="player">
       <div class="demo-controls">
-        <div class="tabs" role="tablist" aria-label="Prompt" id="promptTabs"></div>
+        <div class="tabs" role="group" aria-label="Prompt" id="promptTabs"></div>
         <div class="demo-buttons">
           <div class="seg" role="group" aria-label="Playback speed">
-            <button type="button" class="seg-btn is-on" data-rate="0.04">Slowed 25×</button>
-            <button type="button" class="seg-btn" data-rate="0.1">10×</button>
-            <button type="button" class="seg-btn" data-rate="1">1×</button>
+            <button type="button" class="seg-btn is-on" aria-pressed="true" data-rate="0.04">Slowed 25×</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-rate="0.1">10×</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-rate="1">1×</button>
           </div>
           <button type="button" class="btn btn-dark" id="pauseBtn">Pause</button>
           <button type="button" class="btn btn-dark" id="replayBtn">Replay</button>
@@ -95,7 +95,7 @@
       <p class="sim-note" id="demoNote"></p>
       <p class="prompt-box" id="promptText"></p>
       <div class="race" id="race"></div>
-      <div class="race-foot"><p class="race-sum" id="raceSum" aria-live="polite"></p><p class="next-info" id="nextInfo"></p></div>
+      <div class="race-foot"><p class="race-sum" id="raceSum"></p><p class="next-info" id="nextInfo"></p></div>
       <div class="lane-tabs seg" role="group" aria-label="Answer shown" id="laneTabs"></div>
       <div class="lanes" id="lanes"></div>
       </div>
@@ -131,7 +131,7 @@
           <figcaption>Qwen3-4B, 18 of 36 layers, H100, greedy, 1/4 of the training corpus.</figcaption>
         </figure>
         <figure class="panel">
-          <h3>21% more tokens per round</h3>
+          <h3>21% more tokens per round than DSpine</h3>
           <div class="yield" id="yield"></div>
           <figcaption>Qwen3-8B, H200, greedy.</figcaption>
         </figure>
@@ -157,7 +157,7 @@
       <div class="sub"><h3>Across models and tasks</h3><div class="result-controls" id="subControls"></div></div>
       <div class="panel">
         <div class="bars" id="bars" role="list"></div>
-        <p class="fig-cap">H200, batch size 1. All drafters trained for one epoch on the same corpus.</p>
+        <p class="fig-cap">H200, batch size 1. All drafters trained for about one epoch on the same corpus. Eight of 13 baselines shown.</p>
         <details class="table-view">
           <summary>Show as a table</summary>
           <div class="table-scroll"><table id="resTable"></table></div>
@@ -224,6 +224,7 @@
   --speculative-algorithm JUMPSPEC \
   --jumpspec-adapter-path &lt;adapter-repo&gt;</pre>
       </div>
+      <p class="fig-cap">The speeds on this page come from our research engine. SGLang and vLLM are slower for now.</p>
     </div>
   </section>
 

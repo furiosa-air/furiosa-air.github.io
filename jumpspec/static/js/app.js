@@ -174,7 +174,7 @@
   function buildTabs() {
     prompts.forEach(function (p, i) {
       var t = el("button", "tab", p.label);
-      t.type = "button"; t.setAttribute("role", "tab");
+      t.type = "button";
       t.addEventListener("click", function () { current = i; start(); });
       tabsEl.appendChild(t);
     });
@@ -183,7 +183,7 @@
   function select(i) {
     var p = prompts[i], toks = pieces(p.output);
     current = i;
-    each(tabsEl.children, function (t, j) { t.classList.toggle("is-on", j === i); t.setAttribute("aria-selected", j === i ? "true" : "false"); });
+    each(tabsEl.children, function (t, j) { t.classList.toggle("is-on", j === i); t.setAttribute("aria-pressed", j === i); });
     $("promptText").textContent = texPlain(p.prompt, true).replace(/[\u0002\u0003]/g, "");
     var lanes = LANES.map(function (L) {
       var row = MAIN.T0[L.id], tau = row[5], roundS = tau / (row[4] * AR); // mean round time
@@ -277,7 +277,7 @@
   var rateBtns = document.querySelectorAll("[data-rate]");
   each(rateBtns, function (b) {
     b.addEventListener("click", function () {
-      each(rateBtns, function (x) { x.classList.toggle("is-on", x === b); });
+      each(rateBtns, function (x) { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", x === b); });
       rate = parseFloat(b.dataset.rate); start();
     });
   });
@@ -517,6 +517,9 @@
   function sweep(id, data, ymax, xlab, xf, mark) {
     var root = $(id), W = SMALL ? 370 : 480, H = SMALL ? 300 : 320, L = 40, Rr = 92, Tp = 12, B = 48, X = data.x, n = X.length;
     root.setAttribute("viewBox", "0 0 " + W + " " + H);
+    root.setAttribute("aria-label", root.getAttribute("aria-label") + ". " + Object.keys(data.series).map(function (k) {
+      return k + ": " + X.map(function (c, i) { return xf(c) + " " + fmt(data.series[k][i], 2) + "×"; }).join(", ");
+    }).join(". "));
     function xs(v) { return L + 10 + Math.log2(v / X[0]) / Math.log2(X[n - 1] / X[0]) * (W - L - Rr - 20); }
     function ys(v) { return Tp + (ymax - v) / (ymax - .5) * (H - Tp - B); }
     function A(tag, at, txt) { return S(tag, at, 0, root, txt); }
