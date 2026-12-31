@@ -437,7 +437,7 @@
         row.appendChild(el("span", "bar-val", val(n, D[n][col], true)));
         row.appendChild(el("span", "bar-tau", col === 4 ? val(n, D[n][5]) : ""));
         box.appendChild(row);
-        requestAnimationFrame(function () { fill.style.width = (100 * D[n][col] / max) + "%"; });
+        requestAnimationFrame(function () { fill.style.width = (100 * (D[n][col] || 0) / max) + "%"; });
       });
       if (o.axis) {
         var foot = el("div", "bar-row foot"), ax = el("div", "axis");
@@ -446,7 +446,7 @@
       }
       if (tg.benches) {
         var B = tg[temp === "T0" ? "B0" : "B1"];
-        table($(o.table), ["Method"].concat(tg.benches, ["Mean"]), Object.keys(B).map(function (n) { return [n].concat(B[n].concat(D[n][4]).map(function (v) { return val(n, v); })); }));
+        table($(o.table), ["Method"].concat(tg.benches, ["Mean"]), Object.keys(D).map(function (n) { return [n].concat((B[n] || tg.benches.map(function () { return null; })).concat(D[n][4]).map(function (v) { return val(n, v); })); }));
       } else table($(o.table), ["Method"].concat(COLS, ["Tokens per round (mean)"]), Object.keys(D).map(function (n) { return [n].concat(D[n].map(function (v, i) { return val(n, v, i < 5); })); }));
     }
     if (o.sets) seg($(o.controls), "Model", o.models, 0, function (i) { tg = o.sets[o.models[i]]; draw(); });
@@ -456,7 +456,7 @@
   }
   chart({ data: MAIN, controls: "mainControls", bars: "mainBars", table: "mainTable", onDraw: function (v, col, temp) {
     $("mainHead").textContent = v;
-    $("mainLede").textContent = (col === 4 ? "Mean of 11 benchmarks" : COLS[col]) + ", " + TEMPNAMES[TEMPS.indexOf(temp)].toLowerCase() + ", GB300, batch size 1. Baselines are the publicly released drafters. DSpark runs in vLLM. Prompts that overlap with the training data are excluded.";
+    $("mainLede").textContent = (col === 4 ? "Mean of 11 benchmarks" : COLS[col]) + ", " + TEMPNAMES[TEMPS.indexOf(temp)].toLowerCase() + ", GB300, batch size 1. Baselines are the publicly released drafters.";
   } });
   chart({ sets: R.targets, models: Object.keys(R.targets), controls: "subControls", bars: "bars", table: "resTable", axis: true });
 

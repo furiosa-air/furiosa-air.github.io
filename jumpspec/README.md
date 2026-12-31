@@ -9,7 +9,6 @@ static/css/jumpspec.css    # Styles
 static/js/app.js           # Charts, tables, the method diagram and the demo
 static/data/results.js     # Every number on the page
 static/data/prompts.js     # Sample texts of the demo
-static/fonts/              # ABC Favorit, as on the other project pages
 static/images/             # Header logo and social preview
 ```
 
