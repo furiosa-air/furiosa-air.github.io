@@ -3,7 +3,8 @@
   "use strict";
   var R = window.JS_RESULTS, P = window.JS_PROMPTS;
   var OURS = "JumpSpec", MAIN = R.main, AR = MAIN.arTokS;
-  function speedText(id) { return MAIN.T0[id][4].toFixed(2) + "×"; }
+  var DOMAIN = { "Math": 0, "Code": 1, "Chat": 2, "Know.": 3 };
+  function speedText(id, domain) { return MAIN.T0[id][DOMAIN[domain]].toFixed(2) + "×"; }
   var RED = "#e21500", G200 = "#d4d4d4", G400 = "#8d8d8d", G600 = "#5a5a5a", G800 = "#2d2d2d";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var SMALL = window.innerWidth <= 720; // charts use larger type on phones
@@ -75,7 +76,7 @@
 
   if (P.placeholder) {
     $("demoNote").appendChild(el("strong", null, "Simulation. "));
-    $("demoNote").appendChild(document.createTextNode("Sample text, timed from the mean speedups on " + MAIN.target + "."));
+    $("demoNote").appendChild(document.createTextNode("Sample text, timed from the speedups measured on " + MAIN.target + " in each domain."));
   } else $("demoNote").hidden = true;
 
   // Split text into token-like pieces (leading whitespace attaches to the next piece).
@@ -186,7 +187,8 @@
     each(tabsEl.children, function (t, j) { t.classList.toggle("is-on", j === i); t.setAttribute("aria-pressed", j === i); });
     $("promptText").textContent = texPlain(p.prompt, true).replace(/[\u0002\u0003]/g, "");
     var lanes = LANES.map(function (L) {
-      var row = MAIN.T0[L.id], tau = row[5], roundS = tau / (row[4] * AR); // mean round time
+      // The mean round time, and the tokens per round that give the speedup of this domain.
+      var row = MAIN.T0[L.id], x = row[DOMAIN[p.category]], roundS = row[5] / (row[4] * AR), tau = x * AR * roundS;
       return { L: L, tau: tau, roundS: roundS, committed: 0, rounds: 0, acc: 0, nextT: roundS, doneT: null };
     });
     state = { p: p, toks: toks, disp: displaySegments(p.output, p.category === "Code"), lanes: lanes, t: 0, arDoneT: toks.length / AR, running: false, last: null };
@@ -194,7 +196,7 @@
       var u = laneUI[ln.L.id];
       u.text.textContent = ""; u.body.scrollTop = 0; u.caret.style.display = "";
       u.m.rounds.textContent = "0"; u.m.tau.textContent = "0"; u.m.ms.textContent = "0.00 s";
-      u.speed.textContent = speedText(ln.L.id);
+      u.speed.textContent = speedText(ln.L.id, p.category);
     });
     freeScroll(false);
     Object.keys(raceUI).forEach(function (k) { raceUI[k].fill.style.width = "0%"; raceUI[k].time.textContent = ""; });
@@ -249,7 +251,8 @@
     clearAdvance();
     var best = s.lanes.slice(1).reduce(function (m, x) { return x.doneT < m.doneT ? x : m; });
     freeScroll(true);
-    sumEl.textContent = fmt(s.arDoneT / ours.doneT, 1) + "× faster than no drafter, " + fmt(best.doneT / ours.doneT, 1) + "× faster than " + best.L.id + ".";
+    sumEl.textContent = fmt(s.arDoneT / ours.doneT, 1) + "× faster than no drafter" + (best.doneT > ours.doneT
+      ? ", " + fmt(best.doneT / ours.doneT, 1) + "× faster than " + best.L.id + "." : ". " + best.L.id + " finishes first here.");
     if (paused || reduceMotion) return;
     var n = 8;
     nextInfo.textContent = "Next prompt in " + n + " s";
