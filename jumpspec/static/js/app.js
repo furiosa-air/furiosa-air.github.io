@@ -63,7 +63,7 @@
   })();
 
   /* ---------------- Demo ---------------- */
-  // Ours and the two fastest baselines. Results lists the others.
+  // JumpSpec and two baselines. Results lists the others.
   var LANES = [
     { id: OURS, color: RED, soft: ["rgba(226,21,0,.42)", "rgba(226,21,0,.72)"], ours: true },
     { id: "DSpine", color: G200, soft: ["rgba(212,212,212,.16)", "rgba(212,212,212,.32)"] },

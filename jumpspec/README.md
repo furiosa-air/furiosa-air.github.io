@@ -13,11 +13,3 @@ static/images/             # Header logo and social preview
 ```
 
 The page keeps its own dark header and footer. It does not load `/shared/notice-banner.js`.
-
-## At release
-
-- In `index.html`, remove the `robots` meta tag and the `hidden` attribute of the citation section, and fill in the
-  authors and the arXiv ID.
-- In `static/data/results.js`, remove `preview: true`.
-- Point the GitHub links to the released repository.
-- Add https://furiosa-air.github.io/jumpspec/ to `/sitemap.xml`.

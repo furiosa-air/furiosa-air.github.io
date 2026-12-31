@@ -4,7 +4,6 @@ window.JS_RESULTS = {
   preview: true,
   // Headline target. JumpSpec, DSpine, DSpark and DFlash 2 exclude prompts that overlap with our training data,
   // the other rows use all prompts. For methods with both means, the two differ by at most 0.03x.
-  // Sampling: add T1 and B1 back with the measured JumpSpec row. The page shows the switch once T1 exists.
   main: { target: "Qwen3.8-27B", arTokS: 102.4,
     T0: {
       "JumpSpec": [5.68, 4.44, 3.17, 4.06, 4.36, 7.58],
