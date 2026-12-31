@@ -3,8 +3,6 @@
   "use strict";
   var R = window.JS_RESULTS, P = window.JS_PROMPTS;
   var OURS = "JumpSpec", MAIN = R.main, AR = MAIN.arTokS;
-  var DOMAIN = { "Math": 0, "Code": 1, "Chat": 2, "Know.": 3 };
-  function speedText(id, domain) { return MAIN.T0[id][DOMAIN[domain]].toFixed(2) + "×"; }
   var RED = "#e21500", G200 = "#d4d4d4", G400 = "#8d8d8d", G600 = "#5a5a5a", G800 = "#2d2d2d";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var SMALL = window.innerWidth <= 720; // charts use larger type on phones
@@ -77,7 +75,22 @@
   if (P.placeholder) {
     $("demoNote").appendChild(el("strong", null, "Simulation. "));
     $("demoNote").appendChild(document.createTextNode("Sample text, timed from the speedups measured on " + MAIN.target + " in each domain."));
-  } else $("demoNote").hidden = true;
+  } else $("demoNote").textContent = "Recorded on one " + P.gpu + ".";
+
+  // A run is what one lane replays: events [ms, new text, tokens so far] and the totals of the request.
+  // Sample text stands in, at the mean speed of its domain, until recorded runs are in data/prompts.js.
+  function sampleRuns(p) {
+    var toks = pieces(p.output), N = toks.length, col = { "Math": 0, "Code": 1, "Chat": 2, "Know.": 3 }[p.category], runs = {};
+    LANES.forEach(function (L) {
+      var row = MAIN.T0[L.id], x = row[col], ms = 1000 * row[5] / (row[4] * AR), tau = x * AR * ms / 1000, ev = [[0, "", 0]], n = 0;
+      for (var i = 1; n < N; i++) {
+        var to = Math.min(N, Math.max(n + 1, Math.floor(i * tau)));
+        ev.push([i * ms, toks.slice(n, to).join(""), to]); n = to;
+      }
+      runs[L.id] = { events: ev, tokens: N, ms: ev[ev.length - 1][0], rounds: ev.length - 1, tau: N / (ev.length - 1), x: x };
+    });
+    return { runs: runs, ar: { tokens: N, ms: 1000 * N / AR, events: [[0, 0], [1000 * N / AR, N]] } };
+  }
 
   // Split text into token-like pieces (leading whitespace attaches to the next piece).
   function pieces(text) {
@@ -86,9 +99,10 @@
 
   // Display form of the raw output: markdown and LaTeX markup become plain text
   // (bold kept as bold). Token counts and timing still come from the raw text.
-  function texPlain(x, keepCurrency) {
+  var TEX = { times: "×", cdot: "·", div: "÷", le: "≤", leq: "≤", ge: "≥", geq: "≥", neq: "≠", approx: "≈", pm: "±", to: "→", rightarrow: "→",
+              implies: "⇒", Rightarrow: "⇒", circ: "°", quad: " ", left: "", right: "" };
+  function texPlain(x) {
     var prev;
-    if (keepCurrency) x = x.replace(/\$(?=\d)/g, "\u0001");
     x = x.replace(/\\\$/g, "\u0001").replace(/\\%/g, "%");
     do {
       prev = x;
@@ -97,30 +111,37 @@
         return wrap(a) + "/" + wrap(b);
       });
       x = x.replace(/\\(?:text|mathrm|textbf|mathbf|operatorname)\{([^{}]*)\}/g, "$1");
-      x = x.replace(/\\boxed\{([^{}]+)\}/g, "\u0002$1\u0003");
+      x = x.replace(/\\boxed\{([^{}]+)\}/g, "**$1**");
     } while (x !== prev);
-    x = x.replace(/\\times/g, "×").replace(/\\cdot/g, "·").replace(/\\div/g, "÷")
-         .replace(/\\le(q)?\b/g, "≤").replace(/\\ge(q)?\b/g, "≥").replace(/\\neq\b/g, "≠")
-         .replace(/\\(left|right)\b/g, "").replace(/\\[,;!]/g, "").replace(/\\\\/g, "")
-         .replace(/\\quad\b/g, " ");
-    x = x.replace(/[ \t]*\$\$[ \t]*/g, "").replace(/\n{3,}/g, "\n\n").replace(/\$/g, "");
+    x = x.replace(/\^\{?\\circ\}?/g, "°").replace(/\\([A-Za-z]+)/g, function (m, k) { return TEX.hasOwnProperty(k) ? TEX[k] : m; });
+    x = x.replace(/\\[,;:!]/g, " ").replace(/\\\\/g, "").replace(/\\[()[\]]/g, "");
+    x = x.replace(/\{([:,=])\}/g, "$1").replace(/(\S) {2,}/g, "$1 ");
+    x = x.replace(/[ \t]*\$\$[ \t]*/g, "").replace(/\$(?!\s)([^$\n]*?[^\s$])\$(?!\d)/g, "$1");
     return x.replace(/\u0001/g, "$");
   }
+  function prose(x) {
+    x = x.replace(/^[ \t]*(?:-{3,}|\*{3,})[ \t]*\n/gm, "");
+    x = x.replace(/^#{1,6}[ \t]+(.*)$/gm, function (_, h) { return "**" + h.replace(/\*\*/g, "") + "**"; });
+    x = texPlain(x.replace(/^([ \t]*)[*-][ \t]+/gm, "$1• ")).replace(/\n{3,}/g, "\n\n");
+    x = x.replace(/(^|[^*])\*(?!\*)([^*\n]+?)\*(?!\*)/g, "$1$2").replace(/`([^`\n]+)`/g, "$1"); // italics and inline code
+    return x.split("**").map(function (t, i) { return { t: t, b: i % 2 === 1 }; });
+  }
   function displaySegments(raw, code) {
-    var x = raw.replace(/^```[\w-]*[ \t]*\n?/gm, "");
-    if (code) return pieces(x).map(function (t) { return { t: t, b: false }; });
-    x = texPlain(x).replace(/\u0002/g, "**").replace(/\u0003/g, "**");
-    x = x.replace(/(^|[^*])\*(?!\*)([^*\n]+?)\*(?!\*)/g, "$1$2"); // single-star italics
-    var segs = [], re = /\*\*([\s\S]*?)\*\*/g, last = 0, m;
-    while ((m = re.exec(x))) {
-      if (m.index > last) segs.push({ t: x.slice(last, m.index), b: false });
-      segs.push({ t: m[1], b: true });
-      last = re.lastIndex;
-    }
-    if (last < x.length) segs.push({ t: x.slice(last), b: false });
+    if (code && raw.indexOf("```") < 0) return [{ t: raw, b: false }];
     var out = [];
-    segs.forEach(function (g) { pieces(g.t).forEach(function (t) { out.push({ t: t, b: g.b }); }); });
+    raw.split(/^[ \t]*```[\w-]*[ \t]*\n?/m).forEach(function (t, i) { out = out.concat(i % 2 ? [{ t: t, b: false }] : prose(t)); });
     return out;
+  }
+  // Where each displayed character sits in the raw text: walk both, stepping over markup.
+  function align(raw, shown) {
+    var at = [], r = 0;
+    for (var i = 0; i < shown.length; i++) {
+      var k = raw.slice(r, r + 48).indexOf(shown.substr(i, 3));
+      if (k < 0) k = raw.slice(r, r + 3).indexOf(shown[i]);
+      at.push(k < 0 ? r : r + k);
+      if (k >= 0) r += k + 1;
+    }
+    return at;
   }
 
   function sec(t) { return fmt(t, 2) + " s"; }
@@ -182,35 +203,42 @@
   }
 
   function select(i) {
-    var p = prompts[i], toks = pieces(p.output);
+    var p = prompts[i], data = P.placeholder ? sampleRuns(p) : p;
     current = i;
     each(tabsEl.children, function (t, j) { t.classList.toggle("is-on", j === i); t.setAttribute("aria-pressed", j === i); });
-    $("promptText").textContent = texPlain(p.prompt, true).replace(/[\u0002\u0003]/g, "");
+    $("promptText").textContent = texPlain(p.prompt);
     var lanes = LANES.map(function (L) {
-      // The mean round time, and the tokens per round that give the speedup of this domain.
-      var row = MAIN.T0[L.id], x = row[DOMAIN[p.category]], roundS = row[5] / (row[4] * AR), tau = x * AR * roundS;
-      return { L: L, tau: tau, roundS: roundS, committed: 0, rounds: 0, acc: 0, nextT: roundS, doneT: null };
+      var run = data.runs[L.id], raw = run.events.map(function (e) { return e[1]; }).join(""), segs = displaySegments(raw, p.category === "Code");
+      return { L: L, run: run, segs: segs, at: align(raw, segs.map(function (g) { return g.t; }).join("")), i: 0, seen: 0, shown: 0, n: 0, rounds: 0, done: false };
     });
-    state = { p: p, toks: toks, disp: displaySegments(p.output, p.category === "Code"), lanes: lanes, t: 0, arDoneT: toks.length / AR, running: false, last: null };
+    state = { ar: data.ar, arI: 0, lanes: lanes, t: 0, arDoneT: data.ar.ms / 1000, running: false, last: null };
     lanes.forEach(function (ln) {
       var u = laneUI[ln.L.id];
       u.text.textContent = ""; u.body.scrollTop = 0; u.caret.style.display = "";
       u.m.rounds.textContent = "0"; u.m.tau.textContent = "0"; u.m.ms.textContent = "0.00 s";
-      u.speed.textContent = speedText(ln.L.id, p.category);
+      u.speed.textContent = (ln.run.tokS ? fmt(ln.run.tokS, 0) + " tok/s · " : "") + fmt(ln.run.x, 2) + "×";
     });
     freeScroll(false);
     Object.keys(raceUI).forEach(function (k) { raceUI[k].fill.style.width = "0%"; raceUI[k].time.textContent = ""; });
   }
 
-  function commit(ln, upto) {
-    var s = state, u = laneUI[ln.L.id], N = s.toks.length, M = s.disp.length;
-    var a = Math.round(ln.committed * M / N), b = upto >= N ? M : Math.round(upto * M / N);
-    var span = el("span", "blk");
-    s.disp.slice(a, b).forEach(function (d) { span.appendChild(d.b ? el("strong", null, d.t) : document.createTextNode(d.t)); });
-    span.style.background = ln.L.soft[ln.rounds % 2];
-    u.text.appendChild(span);
-    ln.committed = upto; ln.rounds += 1;
-    u.body.scrollTop = u.body.scrollHeight;
+  // Show the text of one event: the displayed characters whose raw position it covers.
+  function commit(ln, e, last) {
+    var u = laneUI[ln.L.id], from = ln.shown, to = from, pos = 0;
+    ln.seen += e[1].length; ln.n = e[2];
+    while (to < ln.at.length && (last || ln.at[to] < ln.seen)) to++;
+    if (ln.i) ln.rounds += 1;                                // the first event is the token of the prompt's own pass
+    if (to > from) {
+      var span = el("span", "blk");
+      ln.segs.forEach(function (g) {
+        var t = g.t.slice(Math.max(0, from - pos), Math.max(0, to - pos)); pos += g.t.length;
+        if (t) span.appendChild(g.b ? el("strong", null, t) : document.createTextNode(t));
+      });
+      span.style.background = ln.L.soft[ln.i % 2];
+      u.text.appendChild(span);
+      u.body.scrollTop = u.body.scrollHeight;
+    }
+    ln.shown = to; ln.i += 1;
   }
 
   function step(now) {
@@ -219,28 +247,28 @@
     if (s.last == null) s.last = now;
     var dt = Math.min(0.1, (now - s.last) / 1000);
     s.last = now;
-    var lanesDone = s.lanes.every(function (x) { return x.doneT != null; });
+    var lanesDone = s.lanes.every(function (x) { return x.done; });
     // After the text lanes finish, the remaining bars run faster so the race closes in a few seconds.
     s.t += reduceMotion ? 1e9 : dt * (lanesDone ? Math.max(rate, (s.arDoneT - s.lanesDoneT) / 3.5) : rate);
     if (lanesDone && rate < 1 && !reduceMotion) nextInfo.textContent = "Last bar sped up";
-    var total = s.toks.length;
     s.lanes.forEach(function (ln) {
-      while (ln.doneT == null && ln.nextT <= s.t) {
-        ln.acc += ln.tau;
-        commit(ln, Math.min(total, Math.max(ln.committed + 1, Math.floor(ln.acc))));
-        if (ln.committed >= total) { ln.doneT = ln.nextT; s.lanesDoneT = Math.max(s.lanesDoneT || 0, ln.doneT); break; }
-        ln.nextT += ln.roundS;
+      var run = ln.run, ev = run.events, u = laneUI[ln.L.id], r = raceUI[ln.L.id];
+      while (ln.i < ev.length && ev[ln.i][0] <= s.t * 1000) commit(ln, ev[ln.i], ln.i === ev.length - 1);
+      if (!ln.done && ln.i === ev.length) {
+        ln.done = true; s.lanesDoneT = Math.max(s.lanesDoneT || 0, run.ms / 1000);
+        r.time.textContent = sec(run.ms / 1000); u.caret.style.display = "none";
       }
-      var u = laneUI[ln.L.id], r = raceUI[ln.L.id];
-      u.m.rounds.textContent = String(ln.rounds);
-      u.m.tau.textContent = ln.rounds ? fmt(ln.committed / ln.rounds, 1) : "0";
-      u.m.ms.textContent = sec(ln.doneT != null ? ln.doneT : s.t);
-      r.fill.style.width = (100 * ln.committed / total) + "%";
-      if (ln.doneT != null) { r.time.textContent = sec(ln.doneT); u.caret.style.display = "none"; }
+      u.m.rounds.textContent = String(ln.done ? run.rounds : ln.rounds);
+      u.m.tau.textContent = ln.done ? fmt(run.tau, 1) : ln.rounds ? fmt((ln.n - ev[0][2]) / ln.rounds, 1) : "0";
+      u.m.ms.textContent = sec(ln.done ? run.ms / 1000 : s.t);
+      r.fill.style.width = (100 * ln.n / run.tokens) + "%";
     });
-    raceUI.AR.fill.style.width = (100 * Math.min(1, s.t / s.arDoneT)) + "%";
+    var ae = s.ar.events, ms = s.t * 1000;                   // [ms, tokens so far] of the run without a drafter
+    while (s.arI < ae.length && ae[s.arI][0] <= ms) s.arI += 1;
+    var a = ae[s.arI - 1] || [0, 0], b = ae[s.arI] || a, part = b === a ? 0 : (ms - a[0]) / (b[0] - a[0]);
+    raceUI.AR.fill.style.width = (100 * (a[1] + part * (b[1] - a[1])) / s.ar.tokens) + "%";
     if (s.t >= s.arDoneT) raceUI.AR.time.textContent = sec(s.arDoneT);
-    if (s.t >= s.arDoneT && s.lanes.every(function (x) { return x.doneT != null; })) { s.running = false; finish(); return; }
+    if (s.t >= s.arDoneT && s.lanes.every(function (x) { return x.done; })) { s.running = false; finish(); return; }
     requestAnimationFrame(step);
   }
 
@@ -249,10 +277,12 @@
   function finish() {
     var s = state, ours = s.lanes[0];
     clearAdvance();
-    var best = s.lanes.slice(1).reduce(function (m, x) { return x.doneT < m.doneT ? x : m; });
+    function rateOf(r) { return r.tokens / r.ms; }           // answers can differ in length, so compare tokens per second
+    var best = s.lanes.slice(1).reduce(function (m, x) { return rateOf(x.run) > rateOf(m.run) ? x : m; });
+    var gain = Math.round(100 * (rateOf(ours.run) / rateOf(best.run) - 1));
     freeScroll(true);
-    sumEl.textContent = fmt(s.arDoneT / ours.doneT, 1) + "× faster than no drafter" + (best.doneT > ours.doneT
-      ? ", " + fmt(best.doneT / ours.doneT, 1) + "× faster than " + best.L.id + "." : ". " + best.L.id + " finishes first here.");
+    sumEl.textContent = fmt(rateOf(ours.run) / rateOf(s.ar), 2) + "× faster than no drafter" + (gain > 0
+      ? ", " + gain + "% faster than " + best.L.id + "." : gain < 0 ? ". " + best.L.id + " is " + Math.round(100 * (rateOf(best.run) / rateOf(ours.run) - 1)) + "% faster here." : ", level with " + best.L.id + ".");
     if (paused || reduceMotion) return;
     var n = 8;
     nextInfo.textContent = "Next prompt in " + n + " s";
