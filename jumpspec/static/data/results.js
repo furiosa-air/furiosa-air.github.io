@@ -1,7 +1,6 @@
 // Every number on the page comes from this file.
 // Rows: [Math, Code, Chat, Knowledge, Mean, accept length]. null = not reported.
 window.JS_RESULTS = {
-  preview: true,
   // Headline target.
   main: { target: "Qwen3.8-27B", arTokS: 102.4,
     T0: {

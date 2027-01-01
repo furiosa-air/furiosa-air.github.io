@@ -218,21 +218,21 @@
     <div class="container">
       <div class="section-head">
         <h2>Run it yourself</h2>
-        <p class="section-lede">Drafters for Qwen3.8-27B and Qwen3-4B come with the release.</p>
+        <p class="section-lede">Drafters on Hugging Face, code on GitHub.</p>
       </div>
       <div class="cards">
-        <div class="card">
+        <a class="card" href="https://huggingface.co/furiosa-ai/Qwen3.8-27B-JumpSpec">
           <span class="card-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span>
           <h3>Qwen3.8-27B drafter</h3>
           <p>Drafts with the last 32 of 64 layers.</p>
-          <span class="card-link">With the release</span>
-        </div>
-        <div class="card">
+          <span class="card-link on">View on Hugging Face</span>
+        </a>
+        <a class="card" href="https://huggingface.co/furiosa-ai/Qwen3-4B-JumpSpec">
           <span class="card-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span>
           <h3>Qwen3-4B drafter</h3>
           <p>Drafts with the last 18 of 36 layers.</p>
-          <span class="card-link">With the release</span>
-        </div>
+          <span class="card-link on">View on Hugging Face</span>
+        </a>
         <a class="card" href="https://github.com/ms-choi-126/JumpSpec">
           <span class="card-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
           <h3>Code</h3>
@@ -241,13 +241,13 @@
         </a>
       </div>
       <div class="code-block">
-        <div class="code-bar"><span>Serve with SGLang, once the drafter is out</span><button type="button" class="copy" data-copy="serveCmd">Copy</button></div>
+        <div class="code-bar"><span>Serve with SGLang</span><button type="button" class="copy" data-copy="serveCmd">Copy</button></div>
 <pre id="serveCmd">python -m sglang.launch_server \
   --model-path Qwen/Qwen3.8-27B \
   --speculative-algorithm JUMPSPEC \
-  --jumpspec-adapter-path &lt;adapter-repo&gt;</pre>
+  --jumpspec-adapter-path furiosa-ai/Qwen3.8-27B-JumpSpec</pre>
       </div>
-      <p class="fig-cap">The SGLang and vLLM integrations draft in bfloat16 and are slower than the speeds on this page for now.</p>
+      <p class="fig-cap">The SGLang and vLLM integrations draft in bfloat16 and are slower than the speeds on this page.</p>
     </div>
   </section>
 
