@@ -47,8 +47,8 @@
         p += .3 * Math.exp(-(1 - y) * 16) * (.12 + x * .8);                        // floor
         var bx = (x - .87) / .12, by = y / .2;
         p += .5 * Math.exp(-(bx * bx + by * by) * 1.5) * (.5 + .7 * fold);          // upper cluster
-        if (narrow) p *= Math.max(0, Math.min(1, (y - .8) / .12), Math.min(.8, (.13 - y) / .08)); // keep the text clear
-        else if (y > .3 && y < .76 && x < .74) p *= Math.max(0, (x - .64) / .1);
+        if (narrow) p *= Math.max(0, Math.min(1, (y - .9) / .08), Math.min(.8, (.11 - y) / .08)); // keep the text clear
+        else if (y > .3 && y < .89 && x < .8) p *= Math.max(0, (x - .74) / .06);
         if (rnd() < p) g.fillRect(x * w, y * h, size, size);
       }
       if (!narrow) for (i = 0; i < 1500; i++) {                                     // bright ridge line
@@ -480,7 +480,7 @@
       if (tg.benches) {
         var B = tg[temp === "T0" ? "B0" : "B1"];
         table($(o.table), ["Method"].concat(tg.benches, ["Mean"]), Object.keys(D).map(function (n) { return [n].concat((B[n] || tg.benches.map(function () { return null; })).concat(D[n][4]).map(function (v) { return val(n, v); })); }));
-      } else table($(o.table), ["Method"].concat(COLS, ["Tokens per round (mean)"]), Object.keys(D).map(function (n) { return [n].concat(D[n].map(function (v, i) { return val(n, v, i < 5); })); }));
+      } else table($(o.table), ["Method"].concat(COLS, ["Tokens per round (mean)"]), Object.keys(D).sort(function (a, b) { return D[b][4] - D[a][4]; }).map(function (n) { return [n].concat(D[n].map(function (v, i) { return val(n, v, i < 5); })); }));
     }
     if (o.sets) seg($(o.controls), "Model", o.models, 0, function (i) { tg = o.sets[o.models[i]]; draw(); });
     if (tg.T1) seg($(o.controls), "Decoding", TEMPNAMES, 0, function (i) { temp = TEMPS[i]; draw(); });

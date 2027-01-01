@@ -56,6 +56,9 @@ button { font: inherit; color: inherit; }
 .hero-title { font-size: clamp(3.4rem, min(10.5vw, 17vh), 8.5rem); line-height: 1; letter-spacing: -.03em; margin-left: -.04em; }
 .hero-sub { font-family: var(--head); font-size: clamp(1.5rem, 3.6vw, 3rem); line-height: 1.15; letter-spacing: -.015em; margin-top: 1.2rem; }
 .hero-sub em { font-style: normal; color: var(--red); }
+.hero-authors { margin-top: 1.4rem; max-width: 60rem; line-height: 1.6; }
+.hero-affil { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin-top: .4rem; max-width: none; font-size: .875rem; color: var(--g400); }
+.hero-authors sup, .hero-affil sup { font-size: .7em; line-height: 0; margin-left: .1em; }
 .hero-lede { margin-top: 1.4rem; max-width: none; color: var(--g200); font-size: 1.125rem; }
 .hero .btn-solid { background: var(--white); color: var(--black); }
 .hero .btn-solid:hover { background: var(--g200); }
@@ -180,7 +183,7 @@ h3 { font-size: 1.375rem; letter-spacing: -.01em; line-height: 1.25; }
 /* results */
 .result-controls { display: flex; flex-wrap: wrap; gap: .6rem; }
 .bars { display: grid; gap: .5rem; }
-.bar-row { display: grid; grid-template-columns: 7rem 1fr 4.5rem 9rem; gap: 1rem; align-items: center; }
+.bar-row { display: grid; grid-template-columns: 8.5rem 1fr 4.5rem 9rem; gap: 1rem; align-items: center; }
 .bar-row.head, .bar-row.foot { font-size: .875rem; color: var(--g600); }
 .bar-row.is-ours .bar-name { font-weight: 500; }
 .bar-track { height: 1.7rem; position: relative; background: linear-gradient(to right, var(--g200) 1px, transparent 1px) 0 0 / calc(100% / 6) 100%; }
@@ -203,7 +206,7 @@ td:first-child { font-variant-numeric: normal; }
 th { font-weight: 400; color: var(--g600); }
 th:first-child, td:first-child { text-align: left; font-family: var(--body); padding-left: 0; }
 tr.is-ours td { color: var(--red); }
-.bars.big .bar-row { grid-template-columns: 7rem 1fr 6.5rem 9rem; }
+.bars.big .bar-row { grid-template-columns: 8.5rem 1fr 6.5rem 9rem; }
 .bars.big .bar-track { height: 2.4rem; background: none; }
 .bars.big .bar-val { font-family: var(--head); font-variant-numeric: normal; font-size: 1.75rem; letter-spacing: -.02em; }
 .bars.big .head { margin-bottom: .2rem; }

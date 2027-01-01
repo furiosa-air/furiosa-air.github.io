@@ -48,6 +48,27 @@
     <div class="container">
       <h1 class="hero-title">JumpSpec</h1>
       <p class="hero-sub">Pushing the Frontier of Speculative Decoding <br>by <em>Reusing the Target Model’s Upper Layers</em></p>
+      <p class="hero-authors">
+        <span>Minsik&nbsp;Choi<sup>1,2*</sup></span>,
+        <span>Minjae&nbsp;Lee<sup>1*</sup></span>,
+        <span>Kyle&nbsp;Min<sup>3</sup></span>,
+        <span>Donghoon&nbsp;Kim<sup>1</sup></span>,
+        <span>Younghyun&nbsp;Kim<sup>1</sup></span>,
+        <span>Wooseok&nbsp;Seo<sup>1,4</sup></span>,
+        <span>Seunghyuk&nbsp;Oh<sup>1</sup></span>,
+        <span>Minseo&nbsp;Kim<sup>5</sup></span>,
+        <span>Hyung&nbsp;Il&nbsp;Koo<sup>1</sup></span>,
+        <span>Wonjun&nbsp;Kang<sup>1†</sup></span>
+      </p>
+      <p class="hero-affil">
+        <span><sup>1</sup>FuriosaAI</span>
+        <span><sup>2</sup>Korea University</span>
+        <span><sup>3</sup>Oracle</span>
+        <span><sup>4</sup>Yonsei University</span>
+        <span><sup>5</sup>University of California, Berkeley</span>
+        <span><sup>*</sup>Equal contribution</span>
+        <span><sup>†</sup>Corresponding author</span>
+      </p>
       <p class="hero-lede">JumpSpec jumps over the first half of a frozen language model and drafts a block of tokens with the rest.</p>
     </div>
     </div>
@@ -159,7 +180,7 @@
       <div class="sub"><h3>Across models and tasks</h3><div class="result-controls" id="subControls"></div></div>
       <div class="panel">
         <div class="bars" id="bars" role="list"></div>
-        <p class="fig-cap">H200, batch size 1. Tokens per round of Qwen3-4B measured on an H100. All drafters trained for about one epoch on the same corpus. Eight of 12 baselines shown.</p>
+        <p class="fig-cap">H200, batch size 1. Tokens per round of Qwen3-4B measured on an H100. Trained drafters use the same corpus for about one epoch, and DPara for one more.</p>
         <details class="table-view">
           <summary>Show as a table</summary>
           <div class="table-scroll"><table id="resTable"></table></div>
@@ -176,7 +197,7 @@
         <figure>
           <h3>Across batch sizes</h3>
           <div class="panel"><svg id="batchChart" viewBox="0 0 560 350" role="img" aria-label="Speedup against batch size"></svg>
-          <figcaption>Qwen3-4B, H200, greedy.</figcaption></div>
+          <figcaption>Qwen3-4B, H200, greedy. At 1×, no setting of a method beats autoregressive decoding.</figcaption></div>
         </figure>
         <figure>
           <h3>Across context lengths</h3>
@@ -237,7 +258,7 @@
         <div class="code-bar"><span>BibTeX</span><button type="button" class="copy" data-copy="bib">Copy</button></div>
 <pre id="bib">@article{jumpspec2027,
   title   = {JumpSpec: Pushing the Frontier of Speculative Decoding by Reusing the Target Model's Upper Layers},
-  author  = {Author One and Author Two and Author Three},
+  author  = {Choi, Minsik and Lee, Minjae and Min, Kyle and Kim, Donghoon and Kim, Younghyun and Seo, Wooseok and Oh, Seunghyuk and Kim, Minseo and Koo, Hyung Il and Kang, Wonjun},
   journal = {arXiv preprint arXiv:XXXX.XXXXX},
   year    = {2027}
 }</pre>
