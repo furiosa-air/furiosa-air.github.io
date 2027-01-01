@@ -57,6 +57,8 @@ button { font: inherit; color: inherit; }
 .hero-sub { font-family: var(--head); font-size: clamp(1.5rem, 3.6vw, 3rem); line-height: 1.15; letter-spacing: -.015em; margin-top: 1.2rem; }
 .hero-sub em { font-style: normal; color: var(--red); }
 .hero-authors { margin-top: 1.4rem; max-width: 60rem; line-height: 1.6; }
+.hero-authors a { color: inherit; text-decoration: none; }
+.hero-authors a:hover, .hero-authors a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
 .hero-affil { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin-top: .4rem; max-width: none; font-size: .875rem; color: var(--g400); }
 .hero-authors sup, .hero-affil sup { font-size: .7em; line-height: 0; margin-left: .1em; }
 .hero-lede { margin-top: 1.4rem; max-width: none; color: var(--g200); font-size: 1.125rem; }
