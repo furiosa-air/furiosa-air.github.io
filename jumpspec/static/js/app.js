@@ -75,7 +75,7 @@
   if (P.placeholder) {
     $("demoNote").appendChild(el("strong", null, "Simulation. "));
     $("demoNote").appendChild(document.createTextNode("Sample text, timed from the speedups measured on " + MAIN.target + " in each domain."));
-  } else $("demoNote").textContent = "Recorded on one " + P.gpu + ".";
+  } else $("demoNote").textContent = "Target model: " + MAIN.target + ". Recorded on one " + P.gpu + ".";
 
   // A run is what one lane replays: events [ms, new text, tokens so far] and the totals of the request.
   // Sample text stands in, at the mean speed of its domain, until recorded runs are in data/prompts.js.
