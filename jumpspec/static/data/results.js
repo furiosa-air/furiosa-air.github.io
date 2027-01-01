@@ -128,7 +128,7 @@ window.JS_RESULTS = {
     ["First half",  function (i) { return i < 18; }, 3.77, 2.41],
     ["Middle half", function (i) { return i >= 9 && i < 27; }, 5.43, 3.43],
     ["Alternating", function (i) { return i % 2 === 1; }, 5.46, 3.46],
-    ["Last half",   function (i) { return i >= 18; }, 6.29, 3.98]
+    ["Last half",   function (i) { return i >= 18; }, 6.29, 3.96]
   ] },
   // Paper figure data, greedy decoding on an H200.
   // 1 = no setting of the method beat autoregressive decoding.
