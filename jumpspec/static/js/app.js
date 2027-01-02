@@ -489,7 +489,7 @@
   }
   chart({ data: MAIN, controls: "mainControls", bars: "mainBars", table: "mainTable", onDraw: function (v, col, temp) {
     $("mainHead").textContent = v;
-    $("mainLede").textContent = (col === 4 ? "Mean of 11 benchmarks" : COLS[col]) + ", " + TEMPNAMES[TEMPS.indexOf(temp)].toLowerCase() + ", GB300, batch size 1. Baselines are the publicly released drafters.";
+    $("mainLede").textContent = (col === 4 ? "Mean of 11 benchmarks" : COLS[col]) + ", " + TEMPNAMES[TEMPS.indexOf(temp)].toLowerCase() + ", GB300, batch size 1. Baselines are the publicly released drafters. Every method verifies in BF16.";
   } });
   chart({ sets: R.targets, models: Object.keys(R.targets), controls: "subControls", bars: "bars", table: "resTable", axis: true });
 
